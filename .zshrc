@@ -102,4 +102,4 @@ source $ZSH/oh-my-zsh.sh
 # Example aliases
 # alias zshconfig="mate ~/.zshrc"
 # alias ohmyzsh="mate ~/.oh-my-zsh"
-alias pushdots='cd ~/dotfiles && git add . && git commit -m "update: $(date)" && git push origin master'
+alias pushdots='cd ~/dotfiles && git add . && git commit -m "update: $(date)" && git push -u origin main'
