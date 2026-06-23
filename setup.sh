@@ -24,7 +24,7 @@ mkdir -p "$config_dir"
 for item in "$dotfiles_dir"/*; do 
 	name=$(basename "$item")
 
-	if [[ "$name" == "deploy.sh" || "$name" == ".git" || "$name" == ".gitignore" || "$name" == "README.md" ]]; then
+	if [[ "$name" == "setup.sh" || "$name" == ".git" || "$name" == ".gitignore" || "$name" == "README.md" ]]; then
 		continue
 	fi
 
@@ -42,6 +42,8 @@ for item in "$dotfiles_dir"/*; do
 		ln -s "$item" "$dest" 
 	fi
 done 
+
+ln -sf "$HOME/.config/zsh/.zshrc" "$HOME/.zshrc"
 
 echo "dotfile successfully linked"
 
