@@ -23,6 +23,24 @@ bindsym XF86AudioLowerVolume exec --no-startup-id sh -c "~/.config/i3/volume.sh 
 bindsym XF86AudioMute exec --no-startup-id sh -c "~/.config/volume.sh mute"
 bindsym XF86AudioMicMute exec --no-startup-id pactl set-source-mute @DEFAULT_SOURCE@ toggle && $refresh_i3status
 
+
+#media controls 
+bindsym XF86AudioPlay exec playerctl play-pause
+bindsym XF86AudioPause exec playerctl play-pause
+bindsym XF86AudioNext exec playerctl next
+bindsym XF86AudioPrev exec playerctl previous
+
+
+# Screenshots (Saved to ~/Pictures)
+bindsym Print exec --no-startup-id maim "$HOME/Pictures/$(date +%Y-%m-%d_%H-%M-%S).png"
+bindsym $mod+Print exec --no-startup-id maim --window $(xdotool getactivewindow) "$HOME/Pictures/$(date +%Y-%m-%d_%H-%M-%S).png"
+bindsym Shift+Print exec --no-startup-id maim --select "$HOME/Pictures/$(date +%Y-%m-%d_%H-%M-%S).png"
+
+## Clipboard Screenshots (Piped to xclip)
+bindsym Ctrl+Print exec --no-startup-id sh -c "maim | xclip -selection clipboard -t image/png"
+bindsym Ctrl+$mod+Print exec --no-startup-id sh -c "maim --window \$(xdotool getactivewindow) | xclip -selection clipboard -t image/png"
+bindsym Ctrl+Shift+Print exec --no-startup-id sh -c "maim --select | xclip -selection clipboard -t image/png"
+
 # Use Mouse+$mod to drag floating windows to their wanted position
 floating_modifier $mod
 
