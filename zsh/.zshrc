@@ -103,3 +103,8 @@ source $ZSH/oh-my-zsh.sh
 # alias zshconfig="mate ~/.zshrc"
 # alias ohmyzsh="mate ~/.oh-my-zsh"
 alias pushdots='cd ~/dotfiles && git add . && git commit -m "update: $(date)" && git push -u origin main'
+
+# Added by LM Studio CLI (lms)
+export PATH="$PATH:/home/laksh/.lmstudio/bin"
+# End of LM Studio CLI section
+

@@ -13,7 +13,7 @@ exec --no-startup-id nm-applet
 
 exec --no-startup-id gammastep
 
-exec --no-startup-id /usr/lib/policykit-1-gnome/polkit-gnome-authentication-agent-1
+exec --no-startup-id /usr/lib/polkit-gnome/polkit-gnome-authentication-agent-1
 
 
 bindsym $mod+Shift+g exec --no-startup-id ~/.config/gammastep/scripts/toggle.sh
