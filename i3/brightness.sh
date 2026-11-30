@@ -25,7 +25,7 @@ case $1 in
         send_notification
         ;;
     down)
-        $BRIGHTNESSCTL set 5%-
+        $BRIGHTNESSCTL set 1%-
         send_notification
         ;;
     *)

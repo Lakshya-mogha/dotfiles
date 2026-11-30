@@ -5,12 +5,15 @@ chosen=$(echo -e "Logout\nReboot\nShutdown\nCancel" | rofi -dmenu -i -p "Exit Me
 
 case "$chosen" in
     Logout)
+        timeout 45 ~/.local/bin/vault-backup
         i3-msg exit
         ;;
     Reboot)
+        timeout 45 ~/.local/bin/vault-backup
         systemctl reboot
         ;;
     Shutdown)
+        timeout 45 ~/.local/bin/vault-backup
         systemctl poweroff
         ;;
     Cancel)
@@ -20,4 +23,3 @@ case "$chosen" in
         exit 1
         ;;
 esac
-
